@@ -1,0 +1,18 @@
+# The quality floor (dmrai-lab/.github, quality/config.py describes every key).
+package = ["dmipy_tract"]
+coverage_floor = 73          # the "not slow" run, measured 5 Dec 2026 without torch and dipy: 73.55 %; rounded down
+core = ["dmipy_tract/tracker.py", "dmipy_tract/field.py", "dmipy_tract/sphere.py"]
+
+[[contract]]
+# pyproject.toml: numpy, jax, dmipy-sim, dmipy-replay, dmipy-analytic; torch is the `torch` extra, imported in a function
+name = "module level imports only the declared dependencies"
+kind = "third-party"
+from = "dmipy_tract"
+allowed = ["numpy", "jax", "dmipy_sim", "dmipy_replay", "dmipy_analytic"]
+
+[[contract]]
+# dmipy-fit is the `acceptance` extra of the benchmarks, not a dependency of the package
+name = "the package never imports the fitter"
+kind = "forbidden"
+from = "dmipy_tract"
+to = ["dmipy_fit"]
