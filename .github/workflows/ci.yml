@@ -42,8 +42,7 @@ jobs:
         run: python -m pytest tests -q -m "not slow"
       - name: Coverage floor
         if: matrix.python == '3.12'
-        # dmrai-lab/.github's branch quality/floor until it is merged; then @main
-        uses: dmrai-lab/.github/.github/actions/coverage@quality/floor
+        uses: dmrai-lab/.github/.github/actions/coverage@main
   slow:
     if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
