@@ -43,6 +43,8 @@ part this package owns, and it is covered by the check above.
 
 - The DiSCo benchmark's reference-volume outputs are recorded (`benchmarks/out/disco_reference_cpu.json`),
   and the README's benchmark table now states which replay each correlation was measured on.
+- That output is of the reference volume as corrected on 27 December 2026 (its walkers' weights): 0.930 against
+  the strand count and 0.932 against the area, 0.929 and 0.931 before; still 120 pairs with 0 missed.
 
 ### Fixed
 
